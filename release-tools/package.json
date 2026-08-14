@@ -1,0 +1,30 @@
+{
+  "name": "@skhodka/release-tools",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run src",
+    "release": "tsx src/cli.ts release",
+    "release:dev": "tsx src/cli.ts release-dev",
+    "promote": "tsx src/cli.ts promote",
+    "launcher:release": "tsx src/cli.ts launcher-release",
+    "launcher:release:dev": "tsx src/cli.ts launcher-release-dev",
+    "launcher:promote": "tsx src/cli.ts launcher-promote",
+    "manifest:verify": "tsx src/cli.ts verify"
+  },
+  "dependencies": {
+    "@skhodka/shared": "*",
+    "archiver": "latest",
+    "yauzl": "latest"
+  },
+  "devDependencies": {
+    "@types/archiver": "latest",
+    "@types/node": "latest",
+    "@types/yauzl": "^3.4.0",
+    "tsx": "latest",
+    "typescript": "latest",
+    "vitest": "latest"
+  }
+}

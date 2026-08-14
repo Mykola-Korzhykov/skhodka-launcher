@@ -1,0 +1,42 @@
+{
+    "name": "skhodka-daunov-platform",
+    "version": "0.1.0",
+    "private": true,
+    "workspaces": [
+        "shared",
+        "backend",
+        "launcher",
+        "release-tools"
+    ],
+    "scripts": {
+        "dev": "concurrently -n api,files,launcher \"npm run backend:dev\" \"npm run files:dev\" \"npm run dev -w launcher\"",
+        "backend:dev": "npm run dev -w backend",
+        "files:dev": "http-server release-published -p 8080 -c-1 --cors",
+        "build": "npm run build -w shared && npm run build -w backend && npm run build -w release-tools && npm run build -w launcher",
+        "test": "npm run test -w shared && npm run test -w backend && npm run test -w release-tools",
+        "user:create": "npm run user:create -w backend",
+        "user:disable": "npm run user:disable -w backend",
+        "user:enable": "npm run user:enable -w backend",
+        "user:password": "npm run user:password -w backend",
+        "user:list": "npm run user:list -w backend",
+        "release": "npm run release -w release-tools --",
+        "release:dev": "npm run release:dev -w release-tools --",
+        "promote": "npm run promote -w release-tools --",
+        "launcher:release": "npm run launcher:release -w release-tools --",
+        "launcher:release:dev": "npm run launcher:release:dev -w release-tools --",
+        "launcher:promote": "npm run launcher:promote -w release-tools --",
+        "manifest:verify": "npm run manifest:verify -w release-tools --",
+        "fabric-auth:build": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/build-fabric-auth.ps1",
+        "local:postgres": "node tools/start-local-postgres.mjs",
+        "launcher:sync-dev-env": "node tools/sync-launcher-dev-env.mjs"
+    },
+    "devDependencies": {
+        "concurrently": "latest",
+        "http-server": "latest",
+        "typescript": "latest",
+        "vitest": "latest"
+    },
+    "engines": {
+        "node": ">=20"
+    }
+}

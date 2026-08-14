@@ -1,0 +1,70 @@
+plugins {
+    id "fabric-loom" version "1.11.8"
+    id "maven-publish"
+}
+
+version = project.mod_version
+group = project.maven_group
+
+if (project.hasProperty("build_output_dir")) {
+    layout.buildDirectory = file(project.property("build_output_dir"))
+}
+
+base {
+    archivesName = project.archives_base_name
+}
+
+repositories {
+    maven { url = "https://maven.fabricmc.net/" }
+}
+
+configurations {
+    fabricApiDistribution {
+        transitive = false
+    }
+}
+
+loom {
+    splitEnvironmentSourceSets()
+
+    mods {
+        "skhodka-auth-adapter" {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+    fabricApiDistribution "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+
+tasks.register("copyFabricApi", Copy) {
+    from configurations.fabricApiDistribution
+    into layout.buildDirectory.dir("distribution")
+}
+
+tasks.named("build") {
+    dependsOn tasks.named("copyFabricApi")
+}
+
+processResources {
+    inputs.property "version", project.version
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 21
+}
+
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}

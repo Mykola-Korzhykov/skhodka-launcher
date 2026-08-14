@@ -1,0 +1,44 @@
+{
+  "name": "@skhodka/backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --env-file=../.env src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "test": "vitest run src",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate deploy",
+    "user:create": "tsx --env-file=../.env src/admin.ts create",
+    "user:disable": "tsx --env-file=../.env src/admin.ts disable",
+    "user:enable": "tsx --env-file=../.env src/admin.ts enable",
+    "user:password": "tsx --env-file=../.env src/admin.ts password",
+    "user:list": "tsx --env-file=../.env src/admin.ts list"
+  },
+  "dependencies": {
+    "@fastify/cors": "latest",
+    "@fastify/rate-limit": "latest",
+    "@fastify/sensible": "latest",
+    "@prisma/adapter-pg": "latest",
+    "@prisma/client": "latest",
+    "@skhodka/shared": "*",
+    "argon2": "latest",
+    "dotenv": "latest",
+    "fastify": "latest",
+    "jsonwebtoken": "latest",
+    "minecraft-server-util": "latest",
+    "pg": "latest",
+    "zod": "latest"
+  },
+  "devDependencies": {
+    "@types/jsonwebtoken": "latest",
+    "@types/node": "latest",
+    "@types/pg": "latest",
+    "embedded-postgres": "^18.4.0-beta.17",
+    "prisma": "latest",
+    "tsx": "latest",
+    "typescript": "latest",
+    "vitest": "latest"
+  }
+}

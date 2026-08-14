@@ -1,0 +1,14 @@
+{$API_DOMAIN} {
+  encode zstd gzip
+  reverse_proxy backend:3000
+}
+
+{$RELEASE_DOMAIN} {
+  root * /srv/releases
+  encode zstd gzip
+  file_server
+  header {
+    X-Content-Type-Options nosniff
+    Cache-Control "public, max-age=3600"
+  }
+}

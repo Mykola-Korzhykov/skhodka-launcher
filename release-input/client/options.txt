@@ -1,0 +1,4 @@
+version:3955
+lang:ru_ru
+guiScale:2
+soundCategory_music:0.0

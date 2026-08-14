@@ -1,0 +1,16 @@
+node_modules/
+dist/
+target/
+.env
+backend/prisma/dev.db
+release-output/
+release-published/
+deployment/vps/releases/*
+!deployment/vps/releases/.gitkeep
+*.log
+.gradle-dist/
+.gradle/
+server-integration/fabric-auth/build/
+.DS_Store
+
+.local-pg/

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "skhodka_auth_adapter",
+  "version": "${version}",
+  "name": "Skhodka Private Session Adapter",
+  "description": "One-time VPS session gate for Mini Minnesota",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "ru.skhodkadaunov.auth.ServerAuthAdapter"
+    ],
+    "client": [
+      "ru.skhodkadaunov.auth.client.ClientAuthAdapter"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.10",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
