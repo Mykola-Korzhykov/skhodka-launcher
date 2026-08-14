@@ -1,6 +1,6 @@
 [package]
 name = "skhodka-daunov-launcher"
-version = "0.1.0-dev.5"
+version = "0.1.0"
 description = "Сходка Даунов — Mini Minnesota launcher"
 authors = ["Skhodka Daunov"]
 edition = "2021"
