@@ -48,7 +48,7 @@
   },
   "plugins": {
     "updater": {
-      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDkzQjhDMjVDRDRFMTQ2NDkKUldSSlJ1SFVYTUs0azFOcTdicnhUN3FBWmNtc2JFZ0FJZ1dWZ2xDeE5rZm1OVENaVURXMnpiMGUK",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEVEMTc1ODI5RTA2NDFGNzMKUldSekgyVGdLVmdYN2NFQlpQTGZDalV2OW4rUFNpOTl5bFoxSGtBaDMxQ05JQ0JwamhleHVrY24K",
       "endpoints": [
         "https://launcher.clearcode.agency/launcher/self-update?currentVersion={{current_version}}&target={{target}}&arch={{arch}}"
       ],
