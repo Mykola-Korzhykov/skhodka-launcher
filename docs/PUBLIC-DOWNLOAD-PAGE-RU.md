@@ -72,6 +72,10 @@ npm run web:build
 PUBLIC_DOMAIN=play.clearcode.agency
 ```
 
+Если `PUBLIC_DOMAIN` не задан, Caddy раньше падал с ошибкой
+`server block without any key is global configuration`. Теперь блок play
+просто пропускается, но landing page без этой переменной не появится.
+
 Затем пересоберите Compose stack:
 
 ```bash

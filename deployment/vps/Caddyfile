@@ -1,3 +1,6 @@
+# Reference copy for local review. Production Caddyfile is generated at container
+# start by render-caddyfile.sh from API_DOMAIN, RELEASE_DOMAIN and PUBLIC_DOMAIN.
+
 {$API_DOMAIN} {
   encode zstd gzip
   reverse_proxy backend:3000

@@ -58,7 +58,6 @@ services:
       RELEASE_DOMAIN: ${RELEASE_DOMAIN}
       PUBLIC_DOMAIN: ${PUBLIC_DOMAIN}
     volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - ./releases:/srv/releases:ro
       - caddy-data:/data
       - caddy-config:/config

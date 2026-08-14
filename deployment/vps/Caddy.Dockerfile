@@ -6,3 +6,6 @@ RUN node web/scripts/build.mjs
 
 FROM caddy:2-alpine
 COPY --from=web-build /app/web/dist /srv/web
+COPY deployment/vps/render-caddyfile.sh /usr/local/bin/render-caddyfile.sh
+RUN chmod +x /usr/local/bin/render-caddyfile.sh
+ENTRYPOINT ["/usr/local/bin/render-caddyfile.sh"]
