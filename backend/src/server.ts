@@ -19,7 +19,10 @@ import {
 } from "@skhodka/shared";
 import { z } from "zod";
 import { isGameSessionUsable } from "./session-policy.js";
-import { resolveLauncherSelfUpdate } from "./launcher-self-update.js";
+import {
+  resolveLauncherSelfUpdate,
+  resolvePublicLauncherLatest
+} from "./launcher-self-update.js";
 import { isRegistrationConflict } from "./registration-policy.js";
 
 const env = z.object({
@@ -306,6 +309,13 @@ app.get("/launcher/manual", async (_request, reply) => {
 });
 
 app.get("/launcher/version", async () => ({ latest: "0.1.0", minimum: "0.1.0" }));
+app.get("/public/launcher/latest", async (_request, reply) => {
+  const resolved = await resolvePublicLauncherLatest(env);
+  if (!resolved.ok) {
+    return reply.code(503).send({ error: "Метаданные Stable launcher не настроены" });
+  }
+  return resolved.body;
+});
 app.get("/launcher/self-update", async (request, reply) => {
   const query = z.object({
     currentVersion: z.string().default("0.0.0"),

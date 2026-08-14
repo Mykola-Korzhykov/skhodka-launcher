@@ -1,0 +1,261 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  background: #080707;
+  color: #f7f4f1;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+.download-page {
+  position: relative;
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  place-items: center;
+  overflow: hidden;
+  padding: clamp(28px, 6vw, 72px) 20px;
+  isolation: isolate;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.015), transparent 30%),
+    radial-gradient(circle at 50% 35%, #26150f 0, #100c0a 30%, #080707 70%);
+}
+
+.download-page::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  opacity: 0.16;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: radial-gradient(circle, black, transparent 72%);
+}
+
+.download-page::after {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+}
+
+.ambient {
+  position: absolute;
+  z-index: -1;
+  width: min(55vw, 760px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(95px);
+  opacity: 0.14;
+  background: #f4772b;
+}
+
+.ambient-left {
+  top: -35%;
+  left: -25%;
+}
+
+.ambient-right {
+  right: -30%;
+  bottom: -45%;
+  opacity: 0.09;
+}
+
+.hero {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: min(100%, 760px);
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: reveal 700ms cubic-bezier(0.2, 0.75, 0.2, 1) both;
+}
+
+.project-logo {
+  display: block;
+  width: min(100%, 620px);
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 45px rgba(0, 0, 0, 0.55));
+}
+
+.subtitle {
+  margin: clamp(8px, 2vh, 18px) 0 clamp(28px, 5vh, 48px);
+  color: #aaa29c;
+  font-size: clamp(0.72rem, 1.6vw, 0.92rem);
+  font-weight: 700;
+  letter-spacing: clamp(0.28em, 1vw, 0.52em);
+  text-indent: 0.52em;
+}
+
+.download-button {
+  display: inline-flex;
+  width: min(100%, 390px);
+  min-height: 68px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #ff9a51;
+  border-radius: 7px;
+  padding: 18px 28px;
+  background: linear-gradient(135deg, #ff842f, #e95d14);
+  box-shadow:
+    0 14px 44px rgba(244, 119, 43, 0.2),
+    inset 0 1px rgba(255, 255, 255, 0.28);
+  color: #fff;
+  font-size: clamp(1rem, 2.4vw, 1.18rem);
+  font-weight: 900;
+  letter-spacing: 0.075em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    filter 180ms ease,
+    box-shadow 180ms ease,
+    transform 120ms ease;
+}
+
+.download-button:hover {
+  filter: brightness(1.1);
+  box-shadow:
+    0 16px 52px rgba(244, 119, 43, 0.32),
+    0 0 26px rgba(244, 119, 43, 0.14),
+    inset 0 1px rgba(255, 255, 255, 0.3);
+}
+
+.download-button:focus-visible,
+.retry-button:focus-visible {
+  outline: 3px solid rgba(255, 181, 127, 0.95);
+  outline-offset: 4px;
+}
+
+.download-button:active {
+  transform: scale(0.98);
+}
+
+.download-button[aria-disabled="true"] {
+  border-color: #514942;
+  background: #292522;
+  box-shadow: none;
+  color: #8f8882;
+  cursor: wait;
+  pointer-events: none;
+}
+
+.download-button.is-loading .button-label::after {
+  display: inline-block;
+  width: 1em;
+  content: "";
+  animation: loading-dots 1.25s steps(4, end) infinite;
+}
+
+.platform-note {
+  margin: 16px 0 0;
+  color: #8f8985;
+  font-size: 0.82rem;
+  letter-spacing: 0.05em;
+}
+
+.release-status {
+  min-height: 1.4em;
+  margin-top: 9px;
+  color: #bcb5b0;
+  font-size: 0.78rem;
+}
+
+.release-status.is-error {
+  color: #ff9c77;
+}
+
+.retry-button {
+  margin-top: 12px;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  padding: 4px 0;
+  background: transparent;
+  color: #f7a46d;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+
+.retry-button:hover {
+  color: #ffc29b;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes loading-dots {
+  0% { content: ""; }
+  25% { content: "."; }
+  50% { content: ".."; }
+  75%,
+  100% { content: "..."; }
+}
+
+@media (max-width: 560px) {
+  .download-page {
+    padding-inline: 18px;
+  }
+
+  .project-logo {
+    width: min(100%, 480px);
+  }
+
+  .download-button {
+    min-height: 62px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

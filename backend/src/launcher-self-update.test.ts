@@ -2,6 +2,7 @@
 import {
   adjustDevMinimumVersion,
   isPlaceholderUpdaterValue,
+  resolvePublicLauncherLatest,
   resolveLauncherSelfUpdate
 } from "./launcher-self-update.js";
 
@@ -48,5 +49,33 @@ describe("isPlaceholderUpdaterValue", () => {
   it("detects replace placeholders", () => {
     expect(isPlaceholderUpdaterValue("REPLACE_WITH_SIG")).toBe(true);
     expect(isPlaceholderUpdaterValue("real-signature")).toBe(false);
+  });
+});
+
+describe("resolvePublicLauncherLatest", () => {
+  it("returns only public Stable Windows download metadata", async () => {
+    const resolved = await resolvePublicLauncherLatest({
+      LAUNCHER_STABLE_VERSION: "0.4.2",
+      LAUNCHER_STABLE_MINIMUM_VERSION: "0.3.0",
+      LAUNCHER_STABLE_URL_WINDOWS_X86_64: "https://downloads.clearcode.agency/launcher/releases/0.4.2/setup.exe",
+      LAUNCHER_STABLE_SIGNATURE_WINDOWS_X86_64: "trusted-signature-content"
+    });
+
+    expect(resolved).toEqual({
+      ok: true,
+      body: {
+        version: "0.4.2",
+        platform: "windows",
+        arch: "x86_64",
+        url: "https://downloads.clearcode.agency/launcher/releases/0.4.2/setup.exe"
+      }
+    });
+    expect(JSON.stringify(resolved)).not.toContain("signature");
+  });
+
+  it("stays unavailable when Stable metadata is incomplete", async () => {
+    await expect(resolvePublicLauncherLatest({
+      LAUNCHER_STABLE_VERSION: "0.4.2"
+    })).resolves.toEqual({ ok: false, reason: "missing" });
   });
 });

@@ -44,7 +44,9 @@ services:
       LAUNCHER_DEV_SIGNATURE_WINDOWS_X86_64: ${LAUNCHER_DEV_SIGNATURE_WINDOWS_X86_64}
 
   reverse-proxy:
-    image: caddy:2-alpine
+    build:
+      context: ../..
+      dockerfile: deployment/vps/Caddy.Dockerfile
     restart: unless-stopped
     depends_on:
       - backend
@@ -54,6 +56,7 @@ services:
     environment:
       API_DOMAIN: ${API_DOMAIN}
       RELEASE_DOMAIN: ${RELEASE_DOMAIN}
+      PUBLIC_DOMAIN: ${PUBLIC_DOMAIN}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - ./releases:/srv/releases:ro

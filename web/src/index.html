@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0909" />
+    <meta name="description" content="Скачать официальный лаунчер проекта Сходка Даунов — Mini Minnesota." />
+    <title>Сходка Даунов — Скачать лаунчер</title>
+    <link rel="icon" href="/assets/logo.png" type="image/png" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <main class="download-page">
+      <div class="ambient ambient-left" aria-hidden="true"></div>
+      <div class="ambient ambient-right" aria-hidden="true"></div>
+
+      <section class="hero" aria-labelledby="project-title">
+        <h1 id="project-title" class="visually-hidden">Сходка Даунов</h1>
+        <img
+          class="project-logo"
+          src="/assets/logo.png"
+          alt="Сходка Даунов"
+          width="1024"
+          height="683"
+        />
+        <p class="subtitle">MINI MINNESOTA</p>
+
+        <a
+          id="download-button"
+          class="download-button is-loading"
+          aria-disabled="true"
+          aria-describedby="platform-note release-status"
+        >
+          <span class="button-label">ПОЛУЧАЕМ ВЕРСИЮ…</span>
+        </a>
+
+        <p id="platform-note" class="platform-note">Windows 10 / 11 · x64</p>
+        <div id="release-status" class="release-status" aria-live="polite">
+          Проверяем актуальную Stable версию…
+        </div>
+        <button id="retry-button" class="retry-button" type="button" hidden>
+          Попробовать снова
+        </button>
+      </section>
+    </main>
+  </body>
+</html>

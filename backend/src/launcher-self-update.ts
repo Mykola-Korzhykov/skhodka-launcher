@@ -21,6 +21,13 @@ export type LauncherSelfUpdateEnv = {
   LAUNCHER_DEV_SIGNATURE_WINDOWS_X86_64?: string;
 };
 
+export type PublicLauncherLatest = {
+  version: string;
+  platform: "windows";
+  arch: "x86_64";
+  url: string;
+};
+
 export function isPlaceholderUpdaterValue(value: string | undefined) {
   return !value || PLACEHOLDER.test(value.trim());
 }
@@ -107,6 +114,21 @@ export async function resolveLauncherSelfUpdate(
       url,
       signature
     }
+  };
+}
+
+export async function resolvePublicLauncherLatest(env: LauncherSelfUpdateEnv) {
+  const resolved = await resolveLauncherSelfUpdate("stable", "0.0.0", env);
+  if (!resolved.ok) return resolved;
+
+  return {
+    ok: true as const,
+    body: {
+      version: resolved.body.latestVersion,
+      platform: "windows",
+      arch: "x86_64",
+      url: resolved.body.url
+    } satisfies PublicLauncherLatest
   };
 }
 
