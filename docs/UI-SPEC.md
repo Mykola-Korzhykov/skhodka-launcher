@@ -15,7 +15,7 @@ The visual source of truth is `images/reference/final-launcher-design.png`. Impl
 ## Sidebar
 
 - Background: near-black vertical gradient (`#0D1011` to `#111415`) with a right border around `#2A2D2E`.
-- Center the brand block near the top. Use `images/logo.png` for the distressed orange/white “Сходка Даунов” logo; preserve transparency and fit without stretching. Place “MINI MINNESOTA” beneath it in small white uppercase text with a green tree accent.
+- Center the brand block near the top. Use `images/logo.png` for the distressed orange/white “Сходка Даунов” logo; preserve transparency and fit without stretching.
 - Navigation order is exactly: **Главная**, **Сервер**, **Настройки**, **Установки**, **Профиль**. The active Home row has an orange icon/text and a translucent brown/orange fill (`#5A2A13` at low opacity) with an orange border.
 - Keep the user card and launcher/game version labels pinned above the social-button row at the bottom. Social buttons are Discord, VK, and YouTube.
 

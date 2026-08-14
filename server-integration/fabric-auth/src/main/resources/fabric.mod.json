@@ -3,7 +3,7 @@
   "id": "skhodka_auth_adapter",
   "version": "${version}",
   "name": "Skhodka Private Session Adapter",
-  "description": "One-time VPS session gate for Mini Minnesota",
+  "description": "One-time VPS session gate for Сходка Даунов",
   "environment": "*",
   "entrypoints": {
     "main": [

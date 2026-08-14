@@ -67,7 +67,6 @@ function AuthScreen({ onAuth }: { onAuth: (auth: Auth, remember: boolean) => voi
   return <main className="login-shell">
     <section className="login-card enter-card">
       <img className="login-logo" src={LOGO_SRC} alt="Сходка Даунов" />
-      <p className="eyebrow">MINI MINNESOTA</p>
       <h1>{mode === "login" ? "ВХОД" : "РЕГИСТРАЦИЯ"}</h1>
       <p className="muted">{mode === "login" ? "Войдите в игровой аккаунт" : "Создайте новый игровой аккаунт"}</p>
       <div className="auth-tabs">
@@ -346,7 +345,7 @@ export default function App() {
       </div>
     </header>
     <aside>
-      <div className="logo"><img src={LOGO_SRC} alt="Сходка Даунов" /><span>MINI MINNESOTA</span></div>
+      <div className="logo"><img src={LOGO_SRC} alt="Сходка Даунов" /></div>
       <nav>
         <button className={view === "home" ? "active" : ""} onClick={() => setView("home")}><Home /> ГЛАВНАЯ</button>
         <button className={view === "manual" ? "active" : ""} onClick={() => setView("manual")}><BookOpen /> МАНУАЛ</button>
@@ -362,7 +361,6 @@ export default function App() {
         <div className="hero-copy">
           <p className="eyebrow">ДОБРО ПОЖАЛОВАТЬ В</p>
           <img className="hero-logo" src={LOGO_SRC} alt="Сходка Даунов" />
-          <p className="hero-subtitle">MINI MINNESOTA</p>
           <div className="hero-actions">
             <button className="play" onClick={prepareAndPlay} disabled={updateState === "playing" || mandatoryLauncherUpdate}><Play fill="currentColor" /> {mandatoryLauncherUpdate ? "ОБНОВИТЕ ЛАУНЧЕР" : stateLabel}</button>
             <button className="hero-settings" onClick={() => setView("settings")}><Settings /></button>
@@ -370,7 +368,7 @@ export default function App() {
         </div>
       </section>
       <section className="server-card enter-card">
-        <div className="server-head"><div><small>ОСНОВНОЙ СЕРВЕР</small><h2>MINI MINNESOTA</h2><p className="server-address">{status.address}</p></div><span className={status.online ? "online" : "offline"}>{status.online ? "ONLINE" : status.unavailable ? "НЕДОСТУПЕН" : "OFFLINE"}</span></div>
+        <div className="server-head"><div><small>ОСНОВНОЙ СЕРВЕР</small><h2>СХОДКА ДАУНОВ</h2><p className="server-address">{status.address}</p></div><span className={status.online ? "online" : "offline"}>{status.online ? "ONLINE" : status.unavailable ? "НЕДОСТУПЕН" : "OFFLINE"}</span></div>
         <div className="metrics">
           <div><Users /><span><small>ИГРОКИ</small><b>{status.playersOnline} / {status.maxPlayers || "—"}</b></span></div>
           <div><Gauge /><span><small>ПИНГ</small><b>{status.ping == null ? "—" : `${status.ping} MS`}</b></span></div>

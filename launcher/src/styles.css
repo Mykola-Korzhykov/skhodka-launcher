@@ -60,9 +60,8 @@ aside {
   background: rgba(10, 10, 12, .94);
   border-right: 1px solid #272329;
 }
-.logo { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 4px 0 14px; }
+.logo { display: flex; flex-direction: column; align-items: center; padding: 4px 0 14px; }
 .logo img { width: 148px; max-width: 100%; height: auto; }
-.logo span { color: #777178; font-size: 9px; letter-spacing: .22em; }
 nav { display: grid; gap: 8px; }
 nav button {
   height: 47px;
@@ -109,8 +108,8 @@ nav button:disabled { color: #625d64; }
   min-height: 0;
   padding: 18px 20px 22px;
   display: grid;
-  grid-template-columns: 1.6fr 1fr;
-  grid-template-rows: minmax(0, 1.35fr) minmax(112px, .7fr);
+  grid-template-columns: 2fr .9fr;
+  grid-template-rows: minmax(0, 1fr) 96px;
   gap: 15px;
   overflow: hidden;
 }
@@ -127,14 +126,14 @@ nav button:disabled { color: #625d64; }
   background:
     linear-gradient(90deg, rgba(7,8,8,.96), rgba(7,8,8,.54) 48%, rgba(7,8,8,.08) 72%),
     linear-gradient(0deg, rgba(7,8,8,.75), transparent 36%),
-    url("/assets/trio.jpeg") center 35% / cover no-repeat;
+    url("/assets/trio.jpeg") center 50% / cover no-repeat;
 }
 .hero::after { content: ""; position: absolute; inset: 0; opacity: .2; background-image: linear-gradient(#ffffff06 1px, transparent 1px), linear-gradient(90deg,#ffffff05 1px,transparent 1px); background-size: 28px 28px; pointer-events: none; }
-.hero-copy { position: relative; z-index: 1; height: 100%; padding: 38px 34px 34px; display: flex; flex-direction: column; align-items: flex-start; }
-.hero-logo { width: min(320px, 85%); height: auto; margin: 4px 0 8px; }
+.hero-copy { position: relative; z-index: 1; height: 100%; padding: 28px 34px 26px; display: flex; flex-direction: column; align-items: flex-start; }
+.hero-logo { width: min(320px, 85%); height: auto; margin: clamp(72px, 13vh, 98px) 0 0; }
 .eyebrow { margin: 0; color: var(--orange); font-size: 10px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
-.hero-subtitle { margin: auto 0 0; color: #bbb5ba; letter-spacing: .25em; font-size: 10px; font-weight: 750; }
-.hero-actions { display: flex; align-items: center; gap: 12px; width: min(320px, 90%); margin-top: 18px; }
+.hero .eyebrow { font-size: 14px; letter-spacing: .16em; }
+.hero-actions { display: flex; align-items: center; gap: 12px; width: min(320px, 90%); margin-top: auto; }
 .hero-actions .play { flex: 1; }
 .play, .primary {
   min-height: 52px;
@@ -185,10 +184,10 @@ nav button:disabled { color: #625d64; }
 .players span { font-size: 10px; padding: 5px 8px; border-radius: 4px; background: #252126; }
 .players em { color: #847e85; font-size: 11px; }
 .side-cards { grid-column: 1 / -1; min-height: 0; }
-.update-card { height: 100%; display: flex; gap: 16px; align-items: center; padding: 20px 22px; }
-.update-card > svg { color: var(--orange); width: 23px; flex-shrink: 0; }
+.update-card { height: 100%; display: flex; gap: 12px; align-items: center; padding: 12px 18px; }
+.update-card > svg { color: var(--orange); width: 20px; flex-shrink: 0; }
 .update-card > div { flex: 1; }
-.update-card b { display: block; margin-top: 8px; font-size: 13px; }
+.update-card b { display: block; margin-top: 4px; font-size: 12px; }
 .bar, .dialog-progress { height: 4px; background: #2e292e; overflow: hidden; margin-top: 12px; border-radius: 2px; }
 .bar i, .dialog-progress i { display: block; height: 100%; background: var(--orange); box-shadow: 0 0 12px var(--orange); }
 .update-card span { display: block; text-align: right; color: #aaa4aa; font-size: 9px; margin-top: 5px; }
@@ -264,15 +263,15 @@ nav button:disabled { color: #625d64; }
 .markdown pre { padding: 16px; overflow: auto; border: 1px solid #39343a; border-radius: 7px; background: #0c0b0d; }
 .markdown blockquote { margin-left: 0; padding-left: 16px; border-left: 3px solid var(--orange); color: #aaa4aa; }
 
-.login-shell { min-height: 100vh; display: grid; place-items: center; overflow: auto; padding: 28px; background: radial-gradient(circle at 50% 35%, rgba(255,102,0,.13), #151012 30%, #08080a 70%); }
-.login-card { width: 430px; padding: 36px; border: 1px solid rgba(255,102,0,.3); border-radius: 13px; background: #111012f2; box-shadow: 0 30px 100px #000, 0 0 70px var(--orange-muted); }
-.login-logo { width: min(280px, 100%); display: block; margin: 0 auto 12px; }
-.login-card h1 { margin: 8px 0 5px; font-size: 25px; letter-spacing: .04em; }
+.login-shell { height: 100vh; min-height: 0; display: grid; place-items: center; overflow: auto; padding: clamp(12px, 2.5vh, 24px); background: radial-gradient(circle at 50% 35%, rgba(255,102,0,.13), #151012 30%, #08080a 70%); }
+.login-card { width: min(430px, calc(100vw - 32px)); padding: clamp(20px, 3vh, 30px) 32px; border: 1px solid rgba(255,102,0,.3); border-radius: 13px; background: #111012f2; box-shadow: 0 30px 100px #000, 0 0 70px var(--orange-muted); }
+.login-logo { width: min(205px, 70%); display: block; margin: 0 auto 4px; }
+.login-card h1 { margin: 4px 0 5px; font-size: 23px; letter-spacing: .04em; }
 .muted { color: #aaa4aa; font-size: 13px; margin: 0; }
-.auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 22px; padding: 4px; border-radius: 8px; background: #09090b; }
+.auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; padding: 4px; border-radius: 8px; background: #09090b; }
 .auth-tabs button { height: 38px; border: 0; border-radius: 5px; background: transparent; font-size: 11px; font-weight: 800; }
 .auth-tabs button.active { background: #2a2020; box-shadow: inset 0 -2px var(--orange); }
-.login-card form { display: grid; gap: 17px; margin-top: 18px; }
+.login-card form { display: grid; gap: 12px; margin-top: 14px; }
 .login-card .remember { display: flex; align-items: center; gap: 9px; letter-spacing: .03em; }
 .login-card .remember input { width: 17px; height: 17px; margin: 0; accent-color: var(--orange); }
 .login-card .primary { width: 100%; margin-top: 2px; }
@@ -299,6 +298,12 @@ nav button:disabled { color: #625d64; }
   .server-card { grid-column: 1; grid-row: 2; }
   .side-cards { grid-row: 3; }
   aside { padding-left: 12px; padding-right: 12px; }
+}
+@media (max-height: 680px) {
+  .login-card { padding-top: 18px; padding-bottom: 18px; }
+  .login-logo { width: min(180px, 62%); }
+  .login-card input { height: 42px; }
+  .login-card .primary { min-height: 48px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
